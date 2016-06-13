@@ -14,7 +14,7 @@ import routes from './path/to/routes'
 import template from './path/to/template.html'
 
 const parentRouter = new RouterContext({}, { routes: parentRouterRoutes, base: '/root' })
-const $router = new RouterContext({ $parentContext: { $router: parentRouter } }, { routes: childRouterRoutes })
+const $router = new RouterContext({ $parentContext: { $router: parentRouter } }, { routes })
 
 describe('<app-nav/>', () => {
   const $el = renderComponent({ template }, { params }, { $router })
