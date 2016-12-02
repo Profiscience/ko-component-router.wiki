@@ -1,5 +1,10 @@
 While the concept of ko-component-router remains the same, much has changed internally, which means a few breaking changes. Here are the notable changes...
 
+### Added
+- ctx.router
+- ctx.element
+- router.element
+
 ### Removed
 - config.hashbang ([html5-history-api](https://github.com/devote/HTML5-History-API) should suffice)
 - config.persistQuery
