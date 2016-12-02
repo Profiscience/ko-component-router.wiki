@@ -8,7 +8,6 @@ While the concept of ko-component-router remains the same, much has changed inte
 - config.queryParser
 - config.inTransition
 - config.outTransition
-
 - ctx.canonicalPath
 - ctx.hash
 - ctx.isNavigating
