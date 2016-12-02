@@ -1,5 +1,6 @@
 ko-component-router wiki
 ========================
 
-+ [Migrating from 3.x.x](4-migration-guide)
-+ [Querystring Parameters](querystring)
++ [Migrating from 3.x.x](Migrating-from-3.x-to-4.x)
++ [Querystring Parameters](Querystrings)
++ [Animating Page Transitions](Transition-Animations)
