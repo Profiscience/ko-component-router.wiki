@@ -6,7 +6,6 @@ While the concept of ko-component-router remains the same, much has changed inte
 - router.element
 
 ### Removed
-- config.hashbang ([html5-history-api](https://github.com/devote/HTML5-History-API) should suffice)
 - config.persistQuery
 - config.persistState
 - config.queryStringifier
