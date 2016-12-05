@@ -16,12 +16,12 @@ While the concept of ko-component-router remains the same, much has changed inte
 - ctx.query
 - ctx.state
 - ctx.hash
-- ctx.isNavigating
 - ctx.forceReloadOnParamChange
 - ctx.forceReloadOnQueryChange
 
 ### Moved
-- ctx.update => ctx.router.update
+- ctx.update => router.update
+- ctx.isNavigating => router.isNavigating
 
 ### Other changes
 - ctx properties are no longer observable, including route params. If the pathname changes, the page will be torn down and recreated.
