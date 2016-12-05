@@ -12,7 +12,6 @@ While the concept of ko-component-router remains the same, much has changed inte
 - config.queryParser
 - config.inTransition
 - config.outTransition
-- ctx.canonicalPath
 - ctx.query
 - ctx.state
 - ctx.hash
@@ -22,6 +21,7 @@ While the concept of ko-component-router remains the same, much has changed inte
 ### Moved
 - ctx.update => router.update
 - ctx.isNavigating => router.isNavigating
+- ctx.canonicalPath => ctx.fullPath
 
 ### Other changes
 - ctx properties are no longer observable, including route params. If the pathname changes, the page will be torn down and recreated.
