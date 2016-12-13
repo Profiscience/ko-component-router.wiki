@@ -9,10 +9,8 @@ ko.router.use(function * (ctx) {
 
 or in environments without generator support, use a [lifecycle object](https://github.com/Profiscience/ko-component-router/blob/next/docs/middleware.md#lifecycle-object)
 ```javascript
-ko.router.use(ctx => {
-  return {
-    afterRender: () => new Promise(resolve => $(ctx.element).fadeIn(resolve)),
-    beforeDispose: () => new Promise(resolve => $(ctx.element).fadeOut(resolve))
-  };
-});
+ko.router.use((ctx) => ({
+  afterRender(done) { $(ctx.element).fadeIn(done) },
+  beforeDispose(done) { $(ctx.element).fadeOut(done) }
+}))
 ```
