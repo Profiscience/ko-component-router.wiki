@@ -18,18 +18,16 @@ ko.router.use((ctx) => {
   })
 })
 
-class App {
-  constructor() {
-    this.routes = {
-      '/': (ctx) => {
-        ctx.title = 'Home'
-        ctx.component = {
-          template: '<h1>Welcome to my App!</h1>'
-        }
+ko.applyBindings({
+  routes: {
+    '/': (ctx) => {
+      ctx.title = 'Home'
+      ctx.component = {
+        template: '<h1>Welcome to my App!</h1>'
       }
     }
   }
-}
+})
 ```
 
 or, with a little fp magic...
@@ -45,27 +43,29 @@ const createSetterMiddleware = (prop, middleware) => (ctx) => {
   })
 }
 
-ko.router.use(createSetterMiddleware('component', (c, ctx) => {
+const componentSetterMiddleware = createSetterMiddleware('component', (c, ctx) => {
   ko.components.register(ctx.canonicalPath, component)
   ctx.route.component = ctx.canonicalPath
-}))
+})
 
-ko.router.use(createSetterMiddleware('title', (t) => {
+const titleSetterMiddleware = createSetterMiddleware('title', (t) => {
   document.title = t
-}))
+})
 
-class App {
-  constructor() {
-    this.routes = {
-      '/': setView({
-        title: 'Home',
-        component: {
-          template: '<h1>Welcome to my App!</h1>'
-        }
-      })
-    }
+ko.router.use(componentSetterMiddleware)
+ko.router.use(titleSetterMiddleware)
+
+ko.applyBindings({
+  routes: {
+    '/': setView({
+      title: 'Home',
+      component: {
+        template: '<h1>Welcome to my App!</h1>'
+      }
+    })
   }
-}
+})
+
 ```
 
 You did [learn you a Haskell for great good](http://learnyouahaskell.com/), right?
