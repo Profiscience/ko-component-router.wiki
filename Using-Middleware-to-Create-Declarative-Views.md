@@ -38,7 +38,7 @@ or, with a little fp magic...
 ```javascript
 import { assign, curryRight } from 'lodash'
 
-const assignRight => curryRight(assign, srcs.length + 1)(...srcs)
+const assignRight = (...srcs) => curryRight(assign, srcs.length + 1)(...srcs)
 
 const createSetterMiddleware = (prop, middleware) => (ctx) => {
   Object.defineProperty(ctx, prop, {
