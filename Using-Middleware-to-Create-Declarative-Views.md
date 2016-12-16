@@ -56,10 +56,10 @@ const titleSetterMiddleware = createSetterMiddleware('title', (t) => {
 })
 
 const homeView = view({
- title: 'Home',
- component: {
-   template: '<h1>Welcome to my App!</h1>'
- }
+  title: 'Home',
+  component: {
+    template: '<h1>Welcome to my App!</h1>'
+  }
 }) 
 
 ko.router.use(componentSetterMiddleware)
