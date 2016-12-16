@@ -36,9 +36,9 @@ ko.applyBindings({
 or, with a little fp magic...
 
 ```javascript
-import { curryRight, extend } from 'lodash'
+import { assign, curryRight } from 'lodash'
 
-const view = curryRight(extend, 2)
+const assignRight => curryRight(assign, srcs.length + 1)(...srcs)
 
 const createSetterMiddleware = (prop, middleware) => (ctx) => {
   Object.defineProperty(ctx, prop, {
@@ -55,7 +55,7 @@ const titleSetterMiddleware = createSetterMiddleware('title', (t) => {
   document.title = t
 })
 
-const homeView = view({
+const homeView = assignRight({
   title: 'Home',
   component: {
     template: '<h1>Welcome to my App!</h1>'
