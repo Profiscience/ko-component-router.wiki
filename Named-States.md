@@ -1,4 +1,5 @@
 ```javascript
+import ko from 'knockout'
 import Router from 'ko-component-router'
 import pathToRegexp from 'path-to-regexp'
 
@@ -36,7 +37,7 @@ function toRoutes(states) {
   }, {})
 }
 
-function navigateToState(state, params, push = true) {
+function getPathForState(state, params) {
   let path = ''
   let _states = states
   for (const _state of state.split('.')) {
@@ -44,6 +45,10 @@ function navigateToState(state, params, push = true) {
     _states = _states[_state].states
   }
   path = pathToRegexp.compile(path)(params)
+}
+
+function navigateToState(state, params, push) {
+  const path = getPathForState(state, params)
   return Router.update(path, push)
 }
 
@@ -51,5 +56,17 @@ Router.routes = toRoutes(states)
 
 Router.navigateToState = navigateToState
 
-// Router.navigateToState('user.edit', { id: user.id })
+ko.bindingHandlers.state = {
+  init(el, valueAccessor) {
+    const state = valueAccessor()
+    const name = typeof state === 'string' ? state : state.name
+    ko.applyBindingsToNode(el, {
+      path: getPathForState(name, state.params)
+    })
+  }
+}
+
+// Router.navigateToState('user.show', { id: user.id })
+//
+// <a data-bind="state: { name: 'user.show', params: user.id }"></a>
 ```
