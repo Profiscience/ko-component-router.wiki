@@ -28,7 +28,7 @@ const states = {
 }
 
 function toRoutes(states) {
-  return Object.entries(states).reduce((routes, [stateName, { path, component, states }]) => {
+  return Object.values(states).reduce((routes, { path, component, states }) => {
     routes[path] = []
     if (component) routes[path].push(component)
     if (states) routes[path].push(toRoutes(states))
