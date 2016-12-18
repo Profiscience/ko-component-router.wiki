@@ -38,7 +38,7 @@ or, with a little fp magic...
 ```javascript
 import { assign, curryRight } from 'lodash'
 
-const assignRight = (...srcs) => curryRight(assign, srcs.length + 1)(...srcs)
+const assignFrom = (...srcs) => curryRight(assign, srcs.length + 1)(...srcs)
 
 const createSetterMiddleware = (prop, middleware) => (ctx) => {
   Object.defineProperty(ctx, prop, {
@@ -55,7 +55,7 @@ const titleSetterMiddleware = createSetterMiddleware('title', (t) => {
   document.title = t
 })
 
-const homeView = assignRight({
+const homeView = assignFrom({
   title: 'Home',
   component: {
     template: '<h1>Welcome to my App!</h1>'
